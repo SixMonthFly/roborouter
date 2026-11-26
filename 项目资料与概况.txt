@@ -1,0 +1,43 @@
+来源：https://tcntlkdqaq7k.feishu.cn/wiki/EjHVwYia2iZI8qkB8BxcK2dhnsK
+导出时间：2026-11-16
+
+<title>项目资料与概况</title>
+
+更新时间：2026 年 11 月 2 日。这里汇总项目现有资料与讨论中的方向。
+
+# 项目概况
+
+以校园接待为场景，探索接待机器人如何在多人、长时程的真实环境中可靠完成服务。PPT 中的例子是开放日接待：访客同时提问、问路、需要陪同带路，途中也可能改变需求。
+
+项目以应用落地和提高整体完成度为导向。当前仍处于探索阶段；具体技术路线、最终研究问题和团队分工均未确定。PPT 中列出的成员关注方向不代表已确定分工。
+
+# 现有资料
+
+[Astribot S1 平台条件调研](https://tcntlkdqaq7k.feishu.cn/wiki/UcYCwguvWiXrZCkgurXcHP0qnxd)：了解机器人本体、开发方式和项目可能的使用方向。
+
+[S1 资料、源码与论文](https://tcntlkdqaq7k.feishu.cn/wiki/SlYdwvzuJiGiC8kWdWbcY9z8nOb)：产品资料、相关研究与源码入口。
+
+[源码与模型备份](https://tcntlkdqaq7k.feishu.cn/wiki/IQaowpN3GiRAV3ksuO3cjUjnnMg)：仿真代码、消息定义和 S1 模型下载。
+
+[项目 PPT：校园接待机器人 · 初步想法](https://tcntlkdqaq7k.feishu.cn/wiki/CU1Nws5oTif10pkMVbIcIcHjnge)
+
+会议纪要：[2026-11-02](https://tcntlkdqaq7k.feishu.cn/docx/IteBdz1lBolT3dxRPorcluWpn3c)
+
+[2026 年 11 月 2 日会议文字记录](https://tcntlkdqaq7k.feishu.cn/minutes/obcnzb6wg95z3r4olrw3s95y)
+
+[素材共享文件夹](https://tcntlkdqaq7k.feishu.cn/drive/folder/KT0KfQ9JUl2gp4dfVeGcstUnnBb)：项目 PPT 等素材。
+
+[会议共享文件夹](https://tcntlkdqaq7k.feishu.cn/drive/folder/JfYYfkC7uln8Nvdzr1wcI1SFn23)：项目会议纪要。
+
+# 项目讨论重点
+
+- 多人交互：多人同时提问时如何决定回应。
+- 陪同引路：结合访客位置、行人环境与路线变化。
+- 长时程可靠性：应对打断、任务失败与恢复。
+- 能力边界：无法解决时转交工作人员。
+
+# 平台与近期事项
+
+PPT 拟使用黄强老师组的 Astribot S1，预计 25 红鸟结项后、年底左右可用；具体时间、设备配置和使用权限尚待确认。有关公开参数与接入条件见本知识库中的 S1 平台调研。
+
+会议讨论优先尝试广州高擎机器人实地参访，并预先准备需求清单；如果参访不落地，考虑在符合规定的前提下采购机器人部件。具体对接、经费和时间安排仍需核实。

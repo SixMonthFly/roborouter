@@ -1,0 +1,103 @@
+{
+  "_comment": "技能注册表。任务书第 5 节用 YAML 描述；本机系统 Python 无 PyYAML，改用 JSON，结构一一对应。resume_from 是框架注入参数，被打断后恢复时带上。",
+  "skills": [
+    {
+      "name": "speak",
+      "leaf": "dialogue",
+      "description": "流式播报一段回复，可被立即掐断",
+      "args": {
+        "text": {"type": "string", "required": false},
+        "resume_from": {"type": "number", "required": false}
+      },
+      "requires": {"body_mode": "ANY", "battery_min_pct": 0},
+      "typical_duration_s": 4,
+      "max_duration_s": 15,
+      "cancel_safe": true,
+      "preempt_to": "SILENCE",
+      "success_criteria": "播放完成或被取消"
+    },
+    {
+      "name": "navigate_to",
+      "leaf": "navigation",
+      "description": "同层平地走到语义地标",
+      "args": {
+        "landmark": {"type": "string", "required": true},
+        "resume_from": {"type": "number", "required": false}
+      },
+      "requires": {"body_mode": "LOCOMOTION", "battery_min_pct": 20},
+      "typical_duration_s": 45,
+      "max_duration_s": 120,
+      "cancel_safe": true,
+      "preempt_to": "STANDSTILL",
+      "success_criteria": "到点误差 ≤ 10cm / ≤ 5°"
+    },
+    {
+      "name": "gesture",
+      "leaf": "motion",
+      "description": "双臂与躯干姿态表达，300ms 内可回中",
+      "args": {
+        "type": {
+          "type": "enum",
+          "values": ["GREET", "SHRUG_ASK", "POINT_DIR", "THINKING"],
+          "required": true
+        },
+        "target": {"type": "string", "required": false},
+        "resume_from": {"type": "number", "required": false}
+      },
+      "requires": {"body_mode": "ANY", "battery_min_pct": 15},
+      "typical_duration_s": 3,
+      "max_duration_s": 8,
+      "cancel_safe": true,
+      "preempt_to": "NEUTRAL",
+      "success_criteria": "动作到达或被中断回中"
+    },
+    {
+      "name": "vqa_query",
+      "leaf": "perception",
+      "description": "对当前视野做三维空间方位问答",
+      "args": {
+        "question": {"type": "string", "required": true},
+        "resume_from": {"type": "number", "required": false}
+      },
+      "requires": {"body_mode": "ANY", "battery_min_pct": 0},
+      "typical_duration_s": 3,
+      "max_duration_s": 10,
+      "cancel_safe": true,
+      "preempt_to": "NONE",
+      "success_criteria": "返回结构化方位描述"
+    },
+    {
+      "name": "desk_grasp",
+      "leaf": "manipulation",
+      "description": "驻点接待桌递水 / 接伞。物理接触中不可硬停",
+      "args": {
+        "action": {
+          "type": "enum",
+          "values": ["deliver_water", "hold_umbrella"],
+          "required": true
+        },
+        "resume_from": {"type": "number", "required": false}
+      },
+      "requires": {"body_mode": "MANIPULATION", "battery_min_pct": 25},
+      "typical_duration_s": 12,
+      "max_duration_s": 40,
+      "cancel_safe": false,
+      "preempt_to": "SAFE_RETRACT",
+      "success_criteria": "物体交付或安全退回"
+    },
+    {
+      "name": "handoff",
+      "leaf": "gateway",
+      "description": "能力边界出口，本阶段为空实现",
+      "args": {
+        "reason": {"type": "string", "required": false}
+      },
+      "requires": {"body_mode": "ANY", "battery_min_pct": 0},
+      "typical_duration_s": 3,
+      "max_duration_s": 5,
+      "cancel_safe": true,
+      "preempt_to": "SILENCE",
+      "success_criteria": "说完固定话术"
+    }
+  ]
+}

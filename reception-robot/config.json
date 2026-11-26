@@ -1,0 +1,25 @@
+{
+  "_comment_host": "网关那台机器的地址。当前用 ZeroTier 网段 10.147.106.0/24：10.147.106.10 是网关自己钉死的地址，队友加入网络 cf719fd540f75d1d 后直接连它。",
+  "host": "0.0.0.0",
+  "port": 8788,
+  "connect_host": "10.147.106.10",
+  "services": [
+    "leaf:dialogue",
+    "leaf:navigation",
+    "leaf:perception",
+    "leaf:motion",
+    "leaf:manipulation"
+  ],
+  "floor_policy": "attention_first",
+  "max_conversations": 3,
+  "heartbeat_timeout_s": 2.0,
+  "tick_s": 0.25,
+  "debounce_s": 0.8,
+  "resume_window_s": 1.5,
+  "task_stack_depth": 5,
+  "battery_pct": 82,
+  "trace_enabled": true,
+  "trace_root": "traces",
+  "time_scale": 1.0,
+  "stop_keywords": ["等一下", "停下", "停", "等等", "先别", "别动", "先等等"]
+}
